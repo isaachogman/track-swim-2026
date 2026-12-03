@@ -69,3 +69,32 @@
  .ll-source-list{grid-template-columns:1fr}
  .ll-source-list p{min-height:0}
 }
+
+
+/* Detailed practice set builder */
+.ll-practice-builder-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 14px}
+.ll-practice-builder-head>div{display:grid;gap:4px}
+.ll-practice-builder-head b{font-size:14px;color:#eaf3f8}
+.ll-practice-builder-head small{font-size:11px;color:#91a9bd}
+.ll-practice-builder-head .ll-outline{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ll-set-editor{border:1px solid #244765;background:#081a2a;border-radius:12px;padding:12px;margin:10px 0}
+.ll-set-editor-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ll-set-editor-title b{font-size:11px;letter-spacing:1.2px;color:#42baff}
+.ll-remove-set{border:0;background:transparent;color:#ff9d9d;font-size:10px;font-weight:800;letter-spacing:.8px;padding:5px}
+.ll-set-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ll-set-fields label{display:grid;gap:5px;color:#a9bfd1;font-size:11px;font-weight:700}
+.ll-set-fields input,.ll-set-fields select{width:100%;min-width:0;box-sizing:border-box;background:#0d2438;border:1px solid #294c68;border-radius:8px;color:#eaf3f8;padding:10px 8px;font:inherit;font-size:13px}
+.ll-set-subtotal{font-size:11px;color:#8fa9bf;text-align:right;margin-top:9px}
+.ll-practice-total{display:grid;gap:5px;background:linear-gradient(120deg,#0c2940,#0b1d30);border:1px solid #276087;border-radius:12px;padding:14px;margin:14px 0}
+.ll-practice-total span{font-size:10px;letter-spacing:1.2px;color:#8fb5d1;font-weight:800}
+.ll-practice-total b{font-size:25px;color:#48c0ff}
+.ll-practice-total small{font-size:11px;color:#9ab4c9}
+.ll-practice-entry{padding:14px 0;border-bottom:1px solid #1b3449}
+.ll-practice-entry:last-child{border-bottom:0}
+.ll-practice-entry-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ll-practice-entry-head>div{display:grid;gap:5px}
+.ll-practice-entry-head b{color:#eaf3f8;font-size:14px}
+.ll-practice-entry-head small{color:#91a9bd;font-size:11px}
+.ll-practice-entry-head strong{color:#48c0ff;font-size:17px;white-space:nowrap}
+.ll-practice-entry p{color:#a9bfd1;font-size:12px;line-height:1.6;margin:10px 0 0;overflow-wrap:anywhere}
+@media(max-width:560px){.ll-set-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.ll-practice-builder-head{align-items:flex-start}.ll-practice-builder-head .ll-outline{padding:9px 10px;font-size:10px}}
