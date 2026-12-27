@@ -3,3 +3,5 @@
 @media(max-width:900px){.app-shell{grid-template-columns:1fr}.sidebar{display:none}.main{padding:18px 15px}.workspace{grid-template-columns:1fr}.right-column{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.status-card{grid-column:1/-1}.hero{padding:25px}.core{margin-right:3%;height:135px;width:135px}.hero-tags{gap:9px}}@media(max-width:560px){.topbar h2{font-size:15px}.hero{min-height:235px;padding:22px}.hero p{max-width:230px}.core{position:absolute;right:-20px;opacity:.32}.hero-copy{position:relative;z-index:1}.hero-tags{max-width:270px}.right-column{display:flex}.messages{height:340px;padding:16px 13px}.panel-head{padding:15px}.secure{font-size:7px}.composer-foot{font-size:8px}.main{padding:16px 12px}footer{line-height:1.8}.live-pill{font-size:8px}}
 
 @media(max-width:560px){.hero{padding:22px 18px}.topbar{gap:8px}.panel-head{gap:8px}.messages{overflow-wrap:anywhere}}
+
+.faceid-button{margin-top:12px;background:#12364a;border:1px solid #2c7185;color:#a7efff}.faceid-button svg{flex:0 0 auto}.passkey-note{font-size:9px;line-height:1.5;color:#8bd9e7;padding:8px 5px}.logout:disabled{opacity:.6;cursor:wait}
