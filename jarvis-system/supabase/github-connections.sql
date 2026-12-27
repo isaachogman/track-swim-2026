@@ -1,0 +1,4 @@
+-- AETHER stores the GitHub OAuth credential in an encrypted, HttpOnly cookie.
+-- This file intentionally creates no token table and grants no database access.
+-- The GitHub token is never exposed to browser JavaScript or written to Supabase.
+-- OAuth permissions requested: read:user and public_repo.
