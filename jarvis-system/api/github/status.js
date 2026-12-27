@@ -2,9 +2,16 @@ import { decryptSession, readCookie, COOKIE_SESSION } from "./_oauth.js";
 
 export default async function handler(req, res) {
   if (req.method !== "GET") { res.setHeader("Allow", "GET"); return res.status(405).json({ error: "Method not allowed" }); }
-  const session = decryptSession(readCookie(req, COOKIE_SESSION));
-  if (!session?.accessToken) return res.status(200).json({ connected: false });
+  const accessToken = (req.headers.authorization || "").replace(/^Bearer\\s+/i, "");
+  const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+  if (!accessToken || !supabaseUrl || !supabaseKey) return res.status(200).json({ connected: false });
   try {
+    const accountResponse = await fetch(`${supabaseUrl}/auth/v1/user`, { headers: { apikey: supabaseKey, Authorization: `Bearer ${accessToken}` } });
+    if (!accountResponse.ok) return res.status(200).json({ connected: false });
+    const account = await accountResponse.json();
+    const session = decryptSession(readCookie(req, COOKIE_SESSION));
+    if (!session?.accessToken || session.aetherUserId !== account.id) return res.status(200).json({ connected: false });
     const response = await fetch("https://api.github.com/user", {
       headers: { Authorization: `Bearer ${session.accessToken}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" }
     });
