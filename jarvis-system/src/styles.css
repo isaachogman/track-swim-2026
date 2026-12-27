@@ -5,3 +5,5 @@
 @media(max-width:560px){.hero{padding:22px 18px}.topbar{gap:8px}.panel-head{gap:8px}.messages{overflow-wrap:anywhere}}
 
 .faceid-button{margin-top:12px;background:#12364a;border:1px solid #2c7185;color:#a7efff}.faceid-button svg{flex:0 0 auto}.passkey-note{font-size:9px;line-height:1.5;color:#8bd9e7;padding:8px 5px}.logout:disabled{opacity:.6;cursor:wait}
+
+.passkey-banner{margin:0 0 14px;padding:10px 13px;border:1px solid #24566a;border-radius:9px;background:#0b2636;color:#a6e8f4;font-size:11px;line-height:1.6}
