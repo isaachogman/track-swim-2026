@@ -55,7 +55,7 @@ export function openSession(value) {
 }
 
 export function getRedirectUri() {
-  return process.env.GITHUB_REDIRECT_URI || 'https://jarvis-personal-system.vercel.app/api/github/callback';
+  return process.env.GITHUB_REDIRECT_URI || 'https://aether-personal-ai-iip3.vercel.app/api/github/callback';
 }
 
 export function requireMethod(req, res, method) {
