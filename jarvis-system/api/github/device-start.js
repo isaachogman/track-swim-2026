@@ -8,7 +8,7 @@ export default async function handler(req, res) {
   const clientId = process.env.GITHUB_CLIENT_ID;
   const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
   const supabaseKey = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-  const accessToken = (req.headers.authorization || "").replace(/^Bearer\\s+/i, "");
+  const accessToken = (req.headers.authorization || "").replace(/^Bearer\s+/i, "");
   if (!clientId) return res.status(503).json({ error: "GitHub client ID is missing from Vercel." });
   if (!supabaseUrl || !supabaseKey || !accessToken) return res.status(401).json({ error: "Sign in to AETHER before connecting GitHub." });
   try {
