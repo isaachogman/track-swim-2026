@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 
 const COOKIE_STATE = "__Host-aether-github-state";
 const COOKIE_SESSION = "__Host-aether-github";
+const COOKIE_CLIENT_SECRET = "__Host-aether-github-client-secret";
 
 function secret() {
   const value = process.env.AETHER_GITHUB_SESSION_SECRET || "";
@@ -61,10 +62,25 @@ export function decryptSession(value) {
     return JSON.parse(plain);
   } catch { return null; }
 }
+export function encryptClientSecret(value) {
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv("aes-256-gcm", key("github-client-secret"), iv);
+  const encrypted = Buffer.concat([cipher.update(value, "utf8"), cipher.final()]);
+  return [iv.toString("base64url"), cipher.getAuthTag().toString("base64url"), encrypted.toString("base64url")].join(".");
+}
+export function decryptClientSecret(value) {
+  if (!value) return "";
+  try {
+    const [ivPart, tagPart, dataPart] = value.split(".");
+    const decipher = crypto.createDecipheriv("aes-256-gcm", key("github-client-secret"), Buffer.from(ivPart, "base64url"));
+    decipher.setAuthTag(Buffer.from(tagPart, "base64url"));
+    return Buffer.concat([decipher.update(Buffer.from(dataPart, "base64url")), decipher.final()]).toString("utf8");
+  } catch { return ""; }
+}
 export function clearCookies() {
   return [
     cookieHeader(COOKIE_STATE, "", 0),
     cookieHeader(COOKIE_SESSION, "", 0)
   ];
 }
-export { COOKIE_STATE, COOKIE_SESSION };
+export { COOKIE_STATE, COOKIE_SESSION, COOKIE_CLIENT_SECRET };
