@@ -7,3 +7,59 @@
 .faceid-button{margin-top:12px;background:#12364a;border:1px solid #2c7185;color:#a7efff}.faceid-button svg{flex:0 0 auto}.passkey-note{font-size:9px;line-height:1.5;color:#8bd9e7;padding:8px 5px}.logout:disabled{opacity:.6;cursor:wait}
 
 .passkey-banner{margin:0 0 14px;padding:10px 13px;border:1px solid #24566a;border-radius:9px;background:#0b2636;color:#a6e8f4;font-size:11px;line-height:1.6}
+
+
+/* iPhone and touch-first refinements */
+:root { -webkit-text-size-adjust: 100%; }
+html, body, #root { min-height: 100%; }
+body { min-height: 100svh; min-height: 100dvh; overflow-x: hidden; }
+button, a { -webkit-tap-highlight-color: transparent; }
+
+@media (max-width: 900px) {
+  .app-shell { display: block; min-height: 100dvh; }
+  .main {
+    min-height: 100dvh;
+    padding: calc(16px + env(safe-area-inset-top)) 14px calc(22px + env(safe-area-inset-bottom));
+  }
+  .topbar { align-items: flex-start; gap: 10px; }
+  .top-right { gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .icon-button { width: 44px; height: 44px; flex: 0 0 44px; }
+  .workspace { gap: 12px; }
+  .chat-panel { min-height: 0; }
+  .messages {
+    height: clamp(260px, 42dvh, 460px);
+    min-height: 260px;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  .composer { min-height: 56px; margin: 0 10px; gap: 8px; padding: 6px; }
+  .composer input { min-height: 44px; padding: 10px 7px; font-size: 16px; }
+  .mic-button, .send-button { width: 44px; height: 44px; flex: 0 0 44px; }
+  .composer-foot {
+    flex-wrap: wrap;
+    gap: 8px;
+    line-height: 1.5;
+    padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+  }
+  .auth-shell {
+    min-height: 100dvh;
+    padding: calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
+  }
+  .auth-card { width: min(100%, 420px); padding: clamp(22px, 6vw, 34px); }
+  .auth-card input { min-height: 46px; font-size: 16px; }
+  .primary.full { min-height: 48px; }
+  .logout, .text-button { min-height: 44px; }
+}
+
+@media (max-width: 560px) {
+  .main { padding-left: 12px; padding-right: 12px; }
+  .hero { border-radius: 14px; }
+  .panel-head { gap: 8px; }
+  .secure { font-size: 7px; }
+  .right-column { gap: 10px; }
+  .info-card { padding: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .core-ring, .pulse .core-center, .typing span { animation: none !important; }
+}

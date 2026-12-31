@@ -5,14 +5,14 @@ const COOKIE_SESSION = "__Host-aether-github";
 
 function secret() {
   const value = process.env.AETHER_GITHUB_SESSION_SECRET || "";
-  if (!/^[a-f0-9]{64}$/i.test(value)) throw new Error("AETHER_GITHUB_SESSION_SECRET must be a 32-byte hex secret.");
-  return Buffer.from(value, "hex");
+  if (value.length < 32) throw new Error("AETHER_GITHUB_SESSION_SECRET must contain at least 32 characters.");
+  return crypto.createHash("sha256").update(value, "utf8").digest();
 }
 function key(label) {
   return crypto.createHmac("sha256", secret()).update("AETHER:" + label).digest();
 }
 export function callbackUrl() {
-  return process.env.AETHER_GITHUB_REDIRECT_URI || "https://jarvis-personal-system.vercel.app/api/github/callback";
+  return process.env.AETHER_GITHUB_REDIRECT_URI || "https://aether-personal-ai-iip3.vercel.app/api/github/callback";
 }
 export function readCookie(req, name) {
   const header = req.headers.cookie || "";

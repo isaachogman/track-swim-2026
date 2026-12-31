@@ -31,6 +31,7 @@ export default async function handler(req, res) {
     });
     return res.status(200).json({ authorizationUrl: "https://github.com/login/oauth/authorize?" + params.toString() });
   } catch (error) {
+    console.error("AETHER GitHub connect failed:", error?.message || error);
     return res.status(503).json({ error: "Could not start secure GitHub authorization." });
   }
 }
