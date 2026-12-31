@@ -1,4 +1,4 @@
-import { callbackUrl, cookieHeader, decryptSession, encryptSession, readCookie, verifyState, COOKIE_STATE, COOKIE_SESSION } from "./_oauth.js";
+import { callbackUrl, cookieHeader, decryptSession, encryptSession, readCookie, verifyState, COOKIE_STATE, COOKIE_SESSION, COOKIE_CLIENT_SECRET, decryptClientSecret } from "./_oauth.js";
 
 function finish(res, result) {
   const target = result === "connected" ? "/?github=connected" : result === "denied" ? "/?github=denied" : "/?github=error";
@@ -25,7 +25,7 @@ export default async function handler(req, res) {
     return finish(res, "error");
   }
   const clientId = process.env.GITHUB_CLIENT_ID;
-  const clientSecret = process.env.GITHUB_CLIENT_SECRET;
+  const clientSecret = decryptClientSecret(readCookie(req, COOKIE_CLIENT_SECRET)) || process.env.GITHUB_CLIENT_SECRET || "";
   if (!clientId || !clientSecret) {
     console.error("AETHER GitHub OAuth credentials missing:", JSON.stringify({ clientIdPresent: Boolean(clientId), clientSecretPresent: Boolean(clientSecret) }));
     res.setHeader("Set-Cookie", clearState);
